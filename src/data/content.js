@@ -13,6 +13,7 @@ export const waLink = (text) =>
 
 export const NAV = [
   { label: 'Trabajos', href: '#trabajos' },
+  { label: 'Proyectos', href: '#proyectos' },
   { label: 'Servicios', href: '#servicios' },
   { label: 'Precios', href: '#precios' },
   { label: 'Cotizador', href: '#cotizador' },
@@ -38,6 +39,21 @@ export const WORKS = [
   { id: 'panel', kind: 'Panel de ventas', title: 'Tus números en una pantalla', tag: 'Datos + SAP', bg: '#06717d', dark: true },
   { id: 'citas', kind: 'Clínica', title: 'Citas en línea sin llamadas', tag: 'Web + agenda', bg: '#ff7a5c' },
   { id: 'landing', kind: 'Campaña', title: 'Landing que convierte anuncios', tag: 'Landing page', bg: '#8ff5f8' },
+];
+
+// Proyectos reales publicados. Para sumar uno nuevo, copia el bloque de Dataminds,
+// cambia los datos y pon sus capturas en public/proyectos/ (formato .webp o .jpg).
+export const PROJECTS = [
+  {
+    name: 'Dataminds',
+    kind: 'Web corporativa',
+    url: 'https://somos.dataminds-tech.com/',
+    domain: 'somos.dataminds-tech.com',
+    desc: 'Sitio de la consultora SAP: globo terráqueo 3D que se gira con el mouse, pantalla de carga con mapa animado, casos de éxito con diagramas y formulario de contacto.',
+    tags: ['Globo 3D interactivo', 'Pantalla de carga', 'Casos con diagramas', 'Formulario de contacto'],
+    image: 'proyectos/dataminds-portada.webp',
+    extra: { image: 'proyectos/dataminds-carga.webp', label: 'Pantalla de carga' },
+  },
 ];
 
 export const SERVICES = [

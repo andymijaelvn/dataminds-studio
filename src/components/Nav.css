@@ -15,7 +15,15 @@
   padding-bottom: 18px;
 }
 .nav__in > * { pointer-events: auto; }
-.nav__logo { display: flex; align-items: center; color: var(--fg); }
+.nav__logo {
+  display: flex; align-items: center; color: var(--fg);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(7, 13, 20, 0.62);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--ln2);
+}
 .nav__links {
   display: flex;
   align-items: center;

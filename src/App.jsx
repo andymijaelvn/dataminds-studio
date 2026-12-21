@@ -8,6 +8,7 @@ import Hero from './components/Hero.jsx';
 import Build from './components/Build.jsx';
 import Manifesto from './components/Manifesto.jsx';
 import Works from './components/Works.jsx';
+import Projects from './components/Projects.jsx';
 import Services from './components/Services.jsx';
 import Pricing from './components/Pricing.jsx';
 import Quote from './components/Quote.jsx';
@@ -60,6 +61,7 @@ export default function App() {
         <Build />
         <Manifesto />
         <Works />
+        <Projects />
         <Services />
         <Pricing />
         <Quote />
