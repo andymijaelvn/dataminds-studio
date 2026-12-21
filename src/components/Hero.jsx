@@ -133,10 +133,10 @@ export default function Hero({ ready }) {
       <div className="wrap hero__in">
         <div className="hero__head">
           <h1 className="hero__title display">
-            <SplitChars parts={[{ text: 'Hacemos webs' }]} />
-            <SplitChars parts={[{ text: 'que se ven ' }, { text: 'caras', className: 'it' }]} />
-            <SplitChars parts={[{ text: 'y venden' }]} />
-            <SplitChars parts={[{ text: 'de verdad.' }]} />
+            <SplitChars parts={[{ text: 'Tu web debería' }]} />
+            <SplitChars parts={[{ text: 'vender', className: 'it' }, { text: ' sola' }]} />
+            <SplitChars parts={[{ text: 'mientras tú' }]} />
+            <SplitChars parts={[{ text: 'duermes.' }]} />
           </h1>
           <div className="hero__vis">
             <HeroCompare ready={ready} />
