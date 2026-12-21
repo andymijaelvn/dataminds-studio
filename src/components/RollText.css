@@ -1,0 +1,23 @@
+.roll { display: inline-block; }
+.roll-vis { display: inline; }
+.roll-w { display: inline-flex; white-space: nowrap; vertical-align: top; }
+.btn .roll, .nav .roll { white-space: nowrap; }
+.roll-c {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+.roll-c > span {
+  display: block;
+  transition: transform 0.55s var(--ease-io);
+  transition-delay: calc(var(--i) * 14ms);
+}
+.roll-host:hover .roll-c > span,
+.roll-host:focus-visible .roll-c > span {
+  transform: translateY(-100%);
+}
+.roll-c > span:last-child { color: var(--cy); }
+.light .roll-c > span:last-child { color: var(--teal-d); }
+.btn .roll-c > span:last-child,
+.svc__row .roll-c > span:last-child { color: inherit; }

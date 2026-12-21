@@ -1,0 +1,80 @@
+.quote { padding: clamp(96px, 12vw, 180px) 0; }
+.quote__head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 56px; }
+.quote__title { font-size: clamp(48px, 7vw, 120px); line-height: 0.92; }
+.quote__lead { font-size: 18px; color: var(--dark-fg2); max-width: 620px; line-height: 1.5; }
+.quote__grid { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.quote__form { flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 44px; }
+.quote__block { border: 0; padding: 0; margin: 0; min-width: 0; }
+.quote__block legend { font-size: 26px; margin-bottom: 18px; padding: 0; }
+.quote__block legend .it { font-size: 1.1em; margin-right: 4px; }
+.quote__types { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.quote__extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+
+.qopt, .qext {
+  text-align: left; cursor: pointer; background: transparent;
+  border: 1px solid rgba(8, 19, 29, 0.16); border-radius: 18px; min-height: 48px; background: var(--white);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+.qopt:hover, .qext:hover { border-color: var(--teal-d); }
+.qopt.is-on, .qext.is-on { border-color: var(--teal-d); background: var(--white); box-shadow: 0 0 0 1px var(--teal-d), 0 18px 40px rgba(6, 113, 125, 0.18); transform: translateY(-3px); }
+.qopt { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.qopt__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.qopt__name { font-weight: 600; font-size: 17px; }
+.qopt__radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--dark-fg); position: relative; flex: none; }
+.qopt__radio::after { content: ''; position: absolute; inset: 3.5px; border-radius: 50%; background: var(--teal-d); transform: scale(0); transition: transform 0.35s var(--ease-out); }
+.qopt.is-on .qopt__radio::after { transform: scale(1); }
+.qopt__desc { font-size: 14px; color: var(--dark-fg2); line-height: 1.4; }
+.qopt__price { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--coral-d); }
+
+.qext { padding: 16px 18px; display: flex; align-items: center; gap: 14px; }
+.qext__box {
+  width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--dark-fg); flex: none;
+  display: flex; align-items: center; justify-content: center; color: var(--white);
+  transition: background 0.3s;
+}
+.qext__box svg { transform: scale(0); transition: transform 0.35s var(--ease-out); }
+.qext.is-on .qext__box { background: var(--teal-d); border-color: var(--teal-d); }
+.qext.is-on .qext__box svg { transform: scale(1); }
+.qext__name { flex: 1; font-size: 15px; line-height: 1.4; }
+.qext__price { font-family: var(--mono); font-size: 12.5px; font-weight: 600; color: var(--coral-d); white-space: nowrap; }
+
+.quote__row { display: flex; flex-wrap: wrap; gap: 40px; }
+.quote__row > * { flex: 1 1 260px; }
+.quote__stepper { display: flex; align-items: center; gap: 16px; }
+.quote__stepper button {
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--dark-fg); background: var(--white);
+  font-size: 24px; cursor: pointer; transition: background 0.3s, color 0.3s;
+}
+.quote__stepper button:hover { background: var(--dark-fg); color: var(--white); }
+.quote__stepper .it { font-family: var(--display); font-weight: 700; font-size: 48px; min-width: 44px; text-align: center; line-height: 1; }
+.quote__stepper small { font-size: 15px; color: var(--dark-fg2); }
+.quote__seg { display: flex; flex-wrap: wrap; gap: 10px; }
+.quote__seg button {
+  min-height: 52px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--dark-fg);
+  background: var(--white); font-family: var(--mono); font-weight: 600; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.3s, color 0.3s;
+}
+.quote__seg button.is-on { background: var(--dark-fg); color: var(--cy); }
+
+.quote__sum {
+  flex: 1 1 360px; min-width: 0;
+  position: sticky; top: 100px;
+  background: var(--ink); color: var(--fg);
+  border-radius: 28px; padding: 36px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 40px 90px rgba(3, 6, 10, 0.35), inset 0 0 0 1px var(--ln2);
+}
+.quote__sum-title { font-size: 22px; letter-spacing: 0.04em; color: var(--cy); }
+.quote__lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.quote__lines li, .quote__mini, .quote__total { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; line-height: 1.4; }
+.quote__lines li span:last-child, .quote__mini span:last-child { white-space: nowrap; }
+.quote__sep { height: 1px; background: var(--ln2); margin: 4px 0; }
+.quote__mini { color: var(--fg2); }
+.quote__total { align-items: baseline; }
+.quote__total .it { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 4.4vw, 64px); line-height: 1; display: inline-block; transform-origin: right; background-image: var(--grad); }
+.quote__info { background: rgba(143, 245, 248, 0.06); border: 1px solid var(--ln); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--fg2); }
+.quote__info b { color: var(--fg); }
+.quote__send { width: 100%; margin-top: 6px; }
+.quote__fine { font-size: 13px; line-height: 1.5; color: var(--fg2); }
+
+.quote__sum .roll-c > span:last-child { color: inherit; }
+.quote__block legend { font-family: var(--display); font-weight: 700; text-transform: uppercase; }

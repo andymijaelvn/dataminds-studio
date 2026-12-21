@@ -1,0 +1,40 @@
+.process { background: var(--navy); border-block: 1px solid var(--ln); padding: clamp(100px, 12vw, 180px) 0; }
+.process__head { display: flex; flex-direction: column; gap: 20px; margin-bottom: 56px; }
+.process__title { font-size: clamp(48px, 7vw, 120px); line-height: 0.92; }
+.process__stack { display: flex; flex-direction: column; gap: 32px; }
+.step { position: sticky; top: calc(14vh + var(--i) * 28px); }
+.step__in {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(120px, 0.6fr) 1.4fr;
+  gap: 32px;
+  align-items: end;
+  min-height: 42vh;
+  border: 1px solid var(--ln2);
+  border-radius: 32px;
+  padding: clamp(28px, 4vw, 56px);
+  transform-origin: top center;
+  box-shadow: 0 -20px 60px rgba(3, 6, 10, 0.45);
+}
+.step__in::after {
+  content: '';
+  position: absolute; right: -10%; top: -30%;
+  width: 60%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 65%);
+  pointer-events: none;
+}
+.step__in::before { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background: #03060a; opacity: var(--shade, 0); pointer-events: none; }
+.step__in--0 { background: var(--ink-2); }
+.step__in--1 { background: var(--navy-2); }
+.step__in--2 { background: var(--teal-d); }
+.step__in--3 { background: var(--cy); color: var(--ink); border-color: var(--cy); }
+.step__n { font-size: clamp(110px, 14vw, 220px); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.5px currentColor; }
+.step__in--0 .step__n, .step__in--1 .step__n, .step__in--2 .step__n { -webkit-text-stroke-color: var(--cy); }
+.step__txt { display: flex; flex-direction: column; gap: 16px; max-width: 620px; }
+.step__txt h3 { font-size: clamp(32px, 3.8vw, 60px); }
+.step__txt p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.5; opacity: 0.85; }
+@media (max-width: 700px) {
+  .step { position: relative; top: auto; }
+  .step__in { grid-template-columns: 1fr; min-height: 0; gap: 12px; }
+}

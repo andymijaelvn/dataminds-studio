@@ -1,0 +1,15 @@
+.foot { background: var(--ink); color: var(--fg2); padding: 96px 0 32px; overflow: hidden; border-top: 1px solid var(--ln); }
+.foot__top { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; padding-bottom: 64px; border-bottom: 1px solid var(--ln); }
+.foot__col { display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
+.foot__col .eyebrow { margin-bottom: 8px; }
+.foot__col a { color: var(--fg); align-self: flex-start; }
+.foot__up { margin-top: 12px; }
+.foot__brand { position: relative; margin: 56px 0 28px; color: var(--fg); display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+.foot__big { width: 100%; height: auto; display: block; }
+.foot__studio {
+  font-size: clamp(22px, 4vw, 64px);
+  background: var(--cy); color: var(--ink);
+  padding: 0.05em 0.3em; border-radius: 0.2em;
+  transform: rotate(-4deg);
+}
+.foot__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }

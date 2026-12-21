@@ -1,0 +1,72 @@
+.intro { position: fixed; inset: 0; z-index: 200; color: var(--fg); }
+.intro__half { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--ink); }
+.intro__half--top { top: 0; border-bottom: 1px solid var(--ln); }
+.intro__half--bot { bottom: 0; }
+.intro__half::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: linear-gradient(var(--ln) 1px, transparent 1px), linear-gradient(90deg, var(--ln) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 100%, #000 0%, transparent 70%);
+}
+.intro__half--bot::after {
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+}
+
+.intro__ui { position: absolute; inset: 0; padding: var(--pad); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.intro__ui > * { pointer-events: auto; }
+.intro__top, .intro__bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.intro__meta { font-size: 12px; color: var(--fg2); }
+.intro__skip {
+  background: none; border: 1px solid var(--ln2); border-radius: 999px; padding: 10px 18px;
+  font-size: 12px; color: var(--fg2); cursor: pointer; transition: color 0.3s, border-color 0.3s;
+}
+.intro__skip:hover { color: var(--cy); border-color: var(--cy); }
+.intro__count { font-size: clamp(56px, 9vw, 140px); line-height: 0.8; letter-spacing: -0.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.intro__count span { color: var(--cy); font-size: 0.45em; vertical-align: top; margin-left: 4px; }
+.intro__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(143, 245, 248, 0.08); }
+.intro__bar span { display: block; height: 100%; background: var(--grad); transform-origin: left; transition: transform 0.12s linear; }
+
+.intro__stage { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.intro__stage > * { grid-area: 1 / 1; }
+.intro__logo { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.intro__icon { position: relative; width: 170px; height: 170px; }
+.intro__icon > svg { position: absolute; inset: 0; }
+.intro__icon-line path { fill: none; stroke: var(--cy); stroke-width: 3; filter: drop-shadow(0 0 10px rgba(143, 245, 248, 0.6)); }
+.intro__icon-fill { filter: drop-shadow(0 0 24px rgba(143, 245, 248, 0.35)); }
+.intro__tagline { font-size: 12px; color: var(--fg2); }
+
+.intro__split {
+  width: min(1100px, 88vw);
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+.intro__divider { align-self: stretch; background: linear-gradient(var(--ln2), var(--cy), var(--ln2)); transform-origin: center; }
+.intro__col { display: flex; flex-direction: column; gap: 18px; }
+.intro__label { font-size: 14px; display: flex; gap: 12px; align-items: center; }
+.intro__label span { padding: 4px 8px; border-radius: 6px; font-size: 12px; }
+.intro__col--prob .intro__label { color: var(--coral); }
+.intro__col--prob .intro__label span { background: rgba(255, 122, 92, 0.15); }
+.intro__col--sol .intro__label { color: var(--cy); }
+.intro__col--sol .intro__label span { background: rgba(143, 245, 248, 0.12); }
+.intro__art { width: 100%; height: auto; overflow: visible; }
+.intro__scribble { fill: none; stroke: var(--coral); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.95; }
+.intro__circuit { fill: none; stroke: var(--cy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px rgba(143, 245, 248, 0.6)); }
+.intro__node { fill: var(--ink); stroke: var(--cy); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
+.intro__packet { fill: var(--white); filter: drop-shadow(0 0 8px var(--cy)); }
+.intro__caption { font-size: clamp(15px, 1.3vw, 18px); color: var(--fg2); max-width: 400px; line-height: 1.5; }
+
+.intro__head { font-size: clamp(48px, 9vw, 150px); line-height: 0.92; text-align: center; }
+.intro__head .ln { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.intro__head .ln > span { display: block; }
+
+@media (max-width: 760px) {
+  .intro__split { grid-template-columns: 1fr; gap: 28px; }
+  .intro__divider { display: none; }
+  .intro__art { max-height: 120px; }
+}

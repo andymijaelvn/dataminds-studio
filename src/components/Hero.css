@@ -1,0 +1,87 @@
+.hero {
+  --mx: 70%;
+  --my: 40%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding-top: 130px;
+  padding-bottom: clamp(32px, 5vw, 56px);
+  overflow: hidden;
+  background: var(--ink);
+  isolation: isolate;
+}
+
+/* Auroras de color de la marca, muy desenfocadas */
+.hero__aurora { position: absolute; inset: 0; z-index: -3; pointer-events: none; }
+.hero__aurora i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.8;
+}
+.hero__aurora i:nth-child(1) { width: 46vw; height: 46vw; right: -8vw; top: -12vw; background: radial-gradient(circle, rgba(11, 152, 166, 0.55), transparent 65%); }
+.hero__aurora i:nth-child(2) { width: 34vw; height: 34vw; right: 22vw; top: 18vh; background: radial-gradient(circle, rgba(8, 48, 77, 0.9), transparent 65%); }
+.hero__aurora i:nth-child(3) { width: 26vw; height: 26vw; right: 4vw; bottom: -6vw; background: radial-gradient(circle, rgba(255, 122, 92, 0.28), transparent 65%); }
+
+/* Cuadrícula tenue en todo el fondo */
+.hero__grid {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(var(--ln) 1px, transparent 1px), linear-gradient(90deg, var(--ln) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(80% 70% at 60% 40%, rgba(0, 0, 0, 0.35), transparent 85%);
+  mask-image: radial-gradient(80% 70% at 60% 40%, rgba(0, 0, 0, 0.35), transparent 85%);
+}
+/* La misma cuadrícula, encendida solo alrededor del cursor */
+.hero__spot {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle at var(--mx) var(--my), rgba(143, 245, 248, 0.10), transparent 22%),
+    linear-gradient(rgba(143, 245, 248, 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 245, 248, 0.55) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
+  mask-image: radial-gradient(260px circle at var(--mx) var(--my), #000, transparent 70%);
+}
+
+.hero__in { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; gap: clamp(28px, 3.4vw, 48px); }
+
+.hero__head { position: relative; }
+.hero__vis { margin-top: 28px; height: clamp(190px, 52vw, 320px); }
+.hero__vis .hc { width: 100%; height: 100%; }
+.hero__head.is-side .hero__vis {
+  position: absolute; right: 0; top: var(--vis-t); margin: 0;
+  width: var(--vis-w); height: var(--vis-h);
+}
+.hero__title {
+  font-size: clamp(46px, 9.2vw, 168px);
+  line-height: 0.92;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.02em;
+  will-change: transform, filter;
+}
+.line { display: block; overflow: hidden; padding: 0.14em 0 0.04em; margin-top: -0.14em; }
+.line__in { display: inline-block; }
+.w { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; will-change: transform; }
+
+.hero__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  border-top: 1px solid var(--ln2);
+  padding-top: 24px;
+}
+.hero__lead { flex: 1 1 340px; max-width: 520px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.55; color: var(--fg2); }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__badge { flex: none; }
+
+@media (max-width: 900px) {
+  .hero { align-items: flex-start; padding-top: 120px; }
+  .hero__title { font-size: 10.4vw; }
+  .hero__aurora i:nth-child(1) { width: 90vw; height: 90vw; right: -30vw; }
+  .hero__badge { display: none; }
+}

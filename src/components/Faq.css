@@ -1,0 +1,21 @@
+.faq { padding: clamp(100px, 12vw, 180px) 0; }
+.faq__in { display: flex; flex-wrap: wrap; gap: 48px; }
+.faq__title { flex: 1 1 320px; min-width: 0; font-size: clamp(40px, 4.4vw, 76px); line-height: 0.95; overflow-wrap: anywhere; }
+.faq__list { flex: 2 1 560px; border-top: 1px solid var(--ln); }
+.faq__item { border-bottom: 1px solid var(--ln); }
+.faq__item h3 { margin: 0; }
+.faq__item button {
+  width: 100%;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  background: none; border: 0; padding: 28px 0; cursor: pointer; text-align: left;
+  font-family: var(--display); font-weight: 600; font-size: clamp(19px, 1.7vw, 26px); color: var(--dark-fg);
+}
+.faq__icon { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--dark-fg); position: relative; flex: none; transition: background 0.3s, transform 0.5s var(--ease-io), border-color 0.3s; }
+.faq__icon::before, .faq__icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+.faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 0.4s var(--ease-io); }
+.faq__item.is-open .faq__icon { background: var(--dark-fg); border-color: var(--dark-fg); color: var(--cy); transform: rotate(180deg); }
+.faq__item.is-open .faq__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s var(--ease-io); }
+.faq__item.is-open .faq__panel { grid-template-rows: 1fr; }
+.faq__panel > div { overflow: hidden; }
+.faq__panel p { padding: 0 0 28px; font-size: 17px; line-height: 1.6; color: var(--dark-fg2); max-width: 700px; }
