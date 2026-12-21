@@ -4,10 +4,10 @@ import { gsap, prefersReducedMotion } from '../lib/motion.js';
 import './Manifesto.css';
 
 const TEXT = [
-  { t: 'Una web buena no se nota porque es bonita. Se nota porque ' },
-  { t: 'te escriben más clientes', c: 'it' },
-  { t: ', tu equipo trabaja menos y tu marca por fin ' },
-  { t: 'se ve como lo que vale.', c: 'it' },
+  { t: 'Una web bonita se mira. Una web buena ' },
+  { t: 'hace crecer tu cartera de clientes', c: 'it' },
+  { t: ', le quita trabajo a tu equipo y hace que tu marca ' },
+  { t: 'cobre lo que vale.', c: 'it' },
 ];
 
 const STATS = [
